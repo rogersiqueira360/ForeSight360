@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brasil e IA: A Janela Estratégica — Foresight360</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --paper: #f5f2eb;
+    --gold: #c8a84b;
+    --gold-light: #e8d08a;
+    --muted: #6b6760;
+    --rule: #d4cfc4;
+    --accent: #1a3a5c;
+    --danger: #8b2020;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.75;
+    font-size: 17px;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 14px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    letter-spacing: 0.15em;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  .masthead .brand { color: var(--gold); }
+  .masthead .date { color: var(--muted); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 72px 48px 56px;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 38%;
+    height: 100%;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 6px,
+      rgba(200,168,75,0.06) 6px,
+      rgba(200,168,75,0.06) 7px
+    );
+    pointer-events: none;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 4px 10px;
+    margin-bottom: 28px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 900;
+    line-height: 1.1;
+    max-width: 760px;
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+
+  h1 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .deck {
+    font-size: 19px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 640px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+    border-left: 3px solid var(--gold);
+    padding-left: 20px;
+  }
+
+  .byline {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+  .byline span { color: var(--ink); font-weight: 500; }
+
+  /* ── BODY ── */
+  .body-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 56px 48px 80px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 52px 0 18px;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+
+  h2.rule-after {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  p { margin-bottom: 22px; }
+
+  /* ── PULL QUOTE ── */
+  blockquote {
+    margin: 40px 0;
+    padding: 28px 32px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.5;
+    position: relative;
+  }
+  blockquote::before {
+    content: '\201C';
+    font-size: 80px;
+    line-height: 0;
+    position: absolute;
+    top: 44px; left: 24px;
+    color: var(--gold);
+    opacity: 0.5;
+    font-family: 'Playfair Display', serif;
+  }
+  blockquote p {
+    margin: 0;
+    padding-left: 32px;
+  }
+
+  /* ── DATA CALLOUT ── */
+  .data-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin: 40px 0;
+    border: 1px solid var(--rule);
+  }
+  .data-cell {
+    padding: 24px 20px;
+    background: white;
+    text-align: center;
+  }
+  .data-cell:nth-child(2) { background: var(--ink); color: var(--paper); }
+  .data-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .data-cell:nth-child(2) .data-label { color: var(--paper); opacity: 0.7; }
+  .data-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* ── ASYMMETRY TABLE ── */
+  .asym {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin: 36px 0;
+  }
+  .asym-head {
+    background: var(--accent);
+    color: white;
+    padding: 14px 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .asym-head.right { background: var(--gold); color: var(--ink); }
+  .asym-body {
+    background: white;
+    padding: 20px;
+    border: 1px solid var(--rule);
+    border-top: none;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .asym-body li { list-style: none; padding-left: 0; margin-bottom: 8px; }
+  .asym-body li::before { content: '→ '; color: var(--gold); font-weight: 600; }
+
+  /* ── SCENARIO BOX ── */
+  .scenario {
+    border: 1px solid var(--rule);
+    margin: 40px 0;
+    overflow: hidden;
+  }
+  .scenario-head {
+    background: var(--accent);
+    color: white;
+    padding: 12px 24px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .scenario-head .prob {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .scenario-body { padding: 24px; background: white; }
+  .scenario-body p { margin-bottom: 0; font-size: 15.5px; }
+
+  /* ── FINAL INSIGHT ── */
+  .insight-box {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 36px 40px;
+    margin: 48px 0 0;
+    border-left: 4px solid var(--gold);
+  }
+  .insight-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 14px;
+    letter-spacing: 0.01em;
+  }
+  .insight-box p { margin-bottom: 0; font-size: 15.5px; line-height: 1.7; opacity: 0.92; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--ink);
+    color: var(--muted);
+    padding: 32px 48px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid var(--gold);
+    margin-top: 0;
+  }
+  .footer .sig { color: var(--gold); font-size: 13px; font-weight: 500; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * { animation: fadeUp 0.7s ease both; }
+  .hero .tag { animation-delay: 0.1s; }
+  h1 { animation-delay: 0.25s; }
+  .deck { animation-delay: 0.4s; }
+  .byline { animation-delay: 0.5s; }
+
+  @media (max-width: 680px) {
+    .masthead, .hero, .body-wrap, .footer { padding-left: 24px; padding-right: 24px; }
+    .data-row { grid-template-columns: 1fr; }
+    .asym { grid-template-columns: 1fr; }
+    h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <span class="brand">Foresight360</span>
+  <span>Análise Estratégica · Inteligência Geopolítica</span>
+  <span class="date">Março 2026</span>
+</div>
+
+<header class="hero">
+  <div class="tag">Geopolítica da IA · Brasil</div>
+  <h1>O Brasil na Era da IA:<br><em>Janela Aberta</em><br>ou Armadilha Estrutural?</h1>
+  <p class="deck">
+    Enquanto o debate global sobre inteligência artificial se concentra nos EUA e China, o Brasil ocupa uma posição singular — e amplamente ignorada — no tabuleiro da transformação produtiva global. A questão não é se a IA vai chegar. É se chegará como alavanca ou como deslocador.
+  </p>
+  <div class="byline">Por <span>Rogers Siqueira · Analista de Cenários</span> — Foresight360</div>
+</header>
+
+<main class="body-wrap">
+
+  <p>
+    Toda tecnologia de uso geral — a eletricidade, o motor a vapor, a internet — distribui seus benefícios de forma profundamente desigual. Não por acaso, mas por estrutura. A inteligência artificial generativa não será diferente. E o Brasil, por sua composição econômica única, enfrenta uma bifurcação que poucos analistas têm descrito com a precisão que o momento exige.
+  </p>
+
+  <h2 class="rule-after">A Assimetria que Define Tudo</h2>
+
+  <p>
+    O Brasil é, ao mesmo tempo, duas economias em uma. De um lado, uma potência agroindustrial cuja competitividade global repousa em commodities, logística física e trabalho de campo — atividades que o BIS classifica entre as de <em>menor</em> exposição à IA generativa no mundo. De outro, um setor de serviços urbano em rápida expansão — financeiro, educacional, profissional — que figura entre os setores de <em>maior</em> exposição global à automação cognitiva.
+  </p>
+
+  <p>
+    Essa dualidade não é uma curiosidade estatística. É o núcleo de todo cenário estratégico relevante para o país na próxima década.
+  </p>
+
+  <div class="data-row">
+    <div class="data-cell">
+      <span class="data-num">~39%</span>
+      <span class="data-label">do PIB brasileiro em serviços de alta exposição à IA generativa</span>
+    </div>
+    <div class="data-cell">
+      <span class="data-num">+40M</span>
+      <span class="data-label">trabalhadores informais — vetor de maior risco de deslocamento</span>
+    </div>
+    <div class="data-cell">
+      <span class="data-num">0,45pp</span>
+      <span class="data-label">ganho médio de crescimento por avanço no índice de preparação para IA em EMEs (BIS, 2026)</span>
+    </div>
+  </div>
+
+  <blockquote><p>A janela estratégica do Brasil não está no agronegócio nem no Vale do Silício tropical. Está na fratura entre os dois — e em como o país decide atravessá-la.</p></blockquote>
+
+  <h2 class="rule-after">Por que o Setor de Serviços é o Campo de Batalha</h2>
+
+  <p>
+    Finanças, educação e serviços profissionais não apenas concentram alta exposição à IA — são os setores onde a produtividade brasileira mais fica atrás das economias avançadas. Essa é, simultaneamente, uma vulnerabilidade e uma oportunidade de salto.
+  </p>
+
+  <p>
+    Países que já operam próximos à fronteira de produtividade em serviços cognitivos capturam ganhos incrementais com a IA. Países que partem de uma base defasada, como o Brasil em vários subsetores, podem capturar ganhos de convergência — desde que as condições estruturais estejam minimamente presentes. O problema é exatamente aí.
+  </p>
+
+  <div class="asym">
+    <div>
+      <div class="asym-head">Agronegócio · Baixa Exposição à IA Gen</div>
+      <div class="asym-body">
+        <ul>
+          <li>Tarefas físicas e manuais dominantes</li>
+          <li>Alta competitividade já estabelecida</li>
+          <li>Robotização é o vetor relevante, não gen AI</li>
+          <li>Menor risco de deslocamento de curto prazo</li>
+          <li>Menor potencial de ganho de produtividade via IA gen</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="asym-head right">Serviços Urbanos · Alta Exposição à IA Gen</div>
+      <div class="asym-body">
+        <ul>
+          <li>Tarefas cognitivas e informacionais centrais</li>
+          <li>Fintech, edtech e consultorias já em adoção acelerada</li>
+          <li>Alta exposição = alto potencial e alto risco</li>
+          <li>Informalidade amplifica vulnerabilidade</li>
+          <li>Ponto crítico da convergência ou divergência do Brasil</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="rule-after">O Problema da Preparação Institucional</h2>
+
+  <p>
+    O Índice de Preparação para IA do FMI (AIPI) revela que o Brasil ocupa posição mediana dentro das economias emergentes — atrás de Coreia, Singapura e Chile em infraestrutura digital e capital humano técnico, mas à frente de grande parte da África e de várias economias do Sudeste Asiático. Posição mediana, contudo, não é posição segura.
+  </p>
+
+  <p>
+    O que o índice captura — e o debate público brasileiro sistematicamente ignora — é que preparação para IA não é apenas banda larga e startups. É qualidade regulatória, fluxo líquido de talentos técnicos (o Brasil exporta mais talentos em IA do que importa), e capacidade institucional de implementar estratégias nacionais coerentes e sustentadas. Nesses três pilares, o Brasil apresenta fragilidades estruturais conhecidas.
+  </p>
+
+  <blockquote><p>Não existe janela estratégica sem política industrial que a sustente. E não existe política industrial eficaz sem Estado com capacidade analítica para antecipar, não apenas reagir.</p></blockquote>
+
+  <h2 class="rule-after">A Informalidade como Variável Decisiva</h2>
+
+  <p>
+    Nenhuma análise sobre IA e Brasil é honesta se não enfrenta o dado mais estrutural de todos: mais de 40 milhões de trabalhadores operam fora do sistema formal de proteção social e capacitação continuada. Para esse grupo, a IA generativa representa risco de primeira ordem — e não porque as máquinas farão seu trabalho físico, mas porque a automação cognitiva vai comprimir exatamente as ocupações de intermediação de baixa qualificação onde esses trabalhadores migram quando perdem postos no campo ou na indústria.
+  </p>
+
+  <p>
+    Call centers, processamento de dados, funções administrativas básicas, serviços de suporte — todos esses segmentos já apresentam evidências preliminares de contração em economias emergentes como Índia e Filipinas. O Brasil, com seu mercado de BPO (Business Process Outsourcing) em expansão, está diretamente exposto à mesma dinâmica.
+  </p>
+
+  <h2 class="rule-after">Três Cenários para a Próxima Década</h2>
+
+  <div class="scenario">
+    <div class="scenario-head">
+      Cenário 1 — Convergência Ativa
+      <span class="prob">Probabilidade: Baixa-Moderada</span>
+    </div>
+    <div class="scenario-body">
+      <p>O Brasil implementa uma estratégia nacional de IA coerente: investimento em infraestrutura de dados, reforma do ensino técnico-profissional com foco em competências digitais, regulação que atrai investimento sem sufocar inovação, e política ativa de retenção de talentos técnicos. Neste cenário, o setor de serviços urbano captura ganhos de produtividade de convergência, enquanto o agronegócio se beneficia de ganhos incrementais em logística e precisão. O Brasil reduz o diferencial de crescimento com as economias avançadas.</p>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head">
+      Cenário 2 — Adoção Fragmentada
+      <span class="prob">Probabilidade: Alta</span>
+    </div>
+    <div class="scenario-body">
+      <p>A adoção de IA avança de forma desigual: o setor financeiro e as grandes corporações capturam ganhos significativos, enquanto PMEs e trabalhadores informais ficam para trás. A informalidade amplia a polarização. O Brasil cresce abaixo do potencial que a IA poderia gerar, e a desigualdade estrutural se aprofunda. É o cenário mais provável dado o padrão histórico brasileiro de assimilação tecnológica concentrada.</p>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-head">
+      Cenário 3 — Divergência Estrutural
+      <span class="prob">Probabilidade: Moderada</span>
+    </div>
+    <div class="scenario-body">
+      <p>O Brasil perde a janela. Sem política industrial consistente, com fuga de talentos acelerada e regulação instável, o país se torna importador líquido de serviços cognitivos de alto valor e exportador de commodities — aprofundando a reprimarização da economia. A diferença de crescimento em relação às economias avançadas se alarga. Não é um cenário de colapso — é de estagnação relativa que se confunde com normalidade até que se torne irreversível.</p>
+    </div>
+  </div>
+
+  <h2 class="rule-after">O que o Brasil Precisa Fazer — e Não Está Fazendo</h2>
+
+  <p>
+    A janela estratégica existe, mas tem prazo. As decisões que moldarão a posição do Brasil na economia global da IA não serão tomadas em 2030 — já estão sendo tomadas agora, na ausência de estratégia, na dispersão de recursos em iniciativas pontuais, na incapacidade de reter os engenheiros de ML formados nas melhores universidades do país.
+  </p>
+
+  <p>
+    Quatro movimentos são estruturalmente necessários: (1) infraestrutura de dados soberana e escalável — não apenas banda larga, mas capacidade computacional distribuída para treino e inferência em escala; (2) reforma curricular profunda nos ensinos médio-técnico e superior, com ênfase em literacia de dados e colaboração humano-IA; (3) uma política de imigração técnica que transforme o Brasil em polo de atração, não de exportação, de talento em IA; e (4) uma estratégia regulatória que equilibre proteção ao trabalhador com velocidade de inovação — e que seja estável o suficiente para orientar investimento de longo prazo.
+  </p>
+
+  <p>
+    Nenhum dos quatro é complexo na teoria. Todos os quatro são politicamente difíceis na prática. É exatamente aí que reside a análise estratégica relevante: não em descrever o que é possível, mas em mapear o que impede o possível de se tornar real.
+  </p>
+
+  <div class="insight-box">
+    <h3>Ponto de Inflexão · Foresight360</h3>
+    <p>
+      A inteligência artificial não é uma ameaça ao Brasil — é um espelho. Ela amplifica o que já existe: a capacidade de um setor financeiro sofisticado de capturar valor, e a vulnerabilidade de uma massa trabalhadora informal de perder posição. A pergunta estratégica não é tecnológica. É distributiva. Quem captura os ganhos? Quem absorve os custos? E quem tem poder político para moldar essa resposta? O Brasil que responder a isso de forma antecipada e deliberada terá atravessado a janela. O que deixar a resposta para o mercado já sabe o resultado: é o Cenário 2, com todos os seus desdobramentos conhecidos.
+    </p>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div>
+    <div class="sig">Rogers Siqueira · Analista de Cenários</div>
+    <div style="margin-top:4px;">Foresight360 · Geopolítica &amp; Inteligência Estratégica</div>
+  </div>
+  <div style="text-align:right;">
+    <div>Referência analítica: BIS Bulletin No 121</div>
+    <div style="margin-top:4px; color: #3a3a3a;">Gambacorta, Kharroubi, Mehrotra &amp; Pancotto · Fev 2026</div>
+  </div>
+</footer>
+
+</body>
+</html>
